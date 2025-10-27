@@ -1,0 +1,27 @@
+service: email-api
+
+provider:
+  name: aws
+  runtime: python3.10
+  region: ap-south-1
+
+plugins:
+  - serverless-wsgi
+  - serverless-offline
+
+custom:
+  wsgi:
+    app: app.app
+  pythonRequirements:
+    dockerizePip: non-linux
+
+functions:
+  api:
+    handler: app.handler
+    timeout: 15
+    events:
+      - http:
+          path: send-email
+          method: post
+          cors: true
+
